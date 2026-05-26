@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutor Dashboard — GuidedScholar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Tutor Panel</h2>
+    <ul>
+      <li onclick="showSection('overview')">🏠 Overview</li>
+      <li onclick="showSection('bookings')">📅 Bookings</li>
+      <li onclick="showSection('availability')">⏰ Availability</li>
+      <li onclick="showSection('earnings')">💰 Earnings</li>
+      <li onclick="logout()">🚪 Logout</li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h2 id="welcomeMessage">Welcome, Tutor</h2>
+      <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    </div>
+
+    <!-- Overview Section -->
+    <div id="overview" class="section">
+      <div class="cards">
+        <div class="card">
+          <h3>Total Bookings</h3>
+          <p id="totalBookings">0</p>
+        </div>
+        <div class="card">
+          <h3>Upcoming Sessions</h3>
+          <p id="upcomingSessions">0</p>
+        </div>
+        <div class="card">
+          <h3>Pending Requests</h3>
+          <p id="pendingRequests">0</p>
+        </div>
+      </div>
+      <div class="chart-container" style="max-width:600px; margin-top:20px;">
+        <canvas id="bookingsChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Bookings Section -->
+    <div id="bookings" class="section" style="display:none;">
+      <h3>My Bookings</h3>
+      <!-- bookingsList is a separate <ul> — renderBookings() populates this, not the section itself -->
+      <ul id="bookingsList" style="margin:15px 0; padding-left:20px;"></ul>
+      <button onclick="addBooking()">+ Add Booking</button>
+    </div>
+
+    <!-- Availability Section -->
+    <div id="availability" class="section" style="display:none;">
+      <h3>Set Availability</h3>
+      <p>Update your weekly schedule.</p>
+      <div id="availabilitySlots" style="margin:15px 0;"></div>
+      <button onclick="addAvailabilitySlot()">+ Add Time Slot</button>
+    </div>
+
+    <!-- Earnings Section -->
+    <div id="earnings" class="section" style="display:none;">
+      <h3>Earnings</h3>
+      <p id="totalEarnings" style="font-size:1.2rem; margin-bottom:15px;">Total Earnings: $0</p>
+      <div class="chart-container" style="max-width:600px;">
+        <canvas id="earningsChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="tutor-dashboard.js"></script>
+</body>
+</html>
